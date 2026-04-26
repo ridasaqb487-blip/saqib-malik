@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saqib Malik | E-Commerce & Ads Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f1e5ac;
+            --black: #0a0a0a;
+            --surface: #161616;
+            --border: #2a2a2a;
+            --text-dim: #888;
+        }
+
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Georgia', serif !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .gold-bg {
+            background-color: var(--gold);
+        }
+
+        .gold-border {
+            border-color: var(--gold);
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px rgba(212,175,55,0.3);
+        }
+
+        .btn-outline-gold {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 15px rgba(212,175,55,0.3);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+        }
+
+        .form-panel {
+            background: var(--surface);
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: var(--text-dim);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--black) !important;
+            border: 1px solid var(--border) !important;
+            padding: 12px !important;
+            color: #fff !important;
+            font-size: 14px !important;
+            border-radius: 4px !important;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold) !important;
+            outline: none !important;
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 10px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        .service-icon {
+            color: var(--gold);
+        }
+
+        .underline-gold {
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+            text-align: left !important;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            width: 100%;
+        }
+
+        .step-num {
+            font-size: 32px;
+            color: var(--gold);
+            font-family: 'Georgia', serif;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Sound Effects -->
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+    <audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" preload="auto"></audio>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-[#2a2a2a] py-6 px-10 flex justify-between items-center text-sm">
+        <div class="text-2xl font-bold gold-text border-2 border-[#d4af37] px-3 py-1 tracking-tighter">SM</div>
+        <div class="hidden md:flex space-x-12 uppercase tracking-[0.2em] font-bold text-[10px]">
+            <a href="#services" class="hover:text-[#D4AF37] transition-colors">Digital Services</a>
+            <a href="#how-it-works" class="hover:text-[#D4AF37] transition-colors">Methodology</a>
+            <a href="#register" class="hover:text-[#D4AF37] transition-colors">Registration</a>
+        </div>
+        <div class="text-[10px] uppercase tracking-widest text-dim text-right hidden sm:block">
+            Dera Ghazi Khan, Pakistan
+        </div>
+    </nav>
+
+    <div class="pt-20"> <!-- Spacer for fixed nav -->
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] flex items-center px-10 hero-gradient border-b border-[#2a2a2a]">
+        <div class="max-w-4xl">
+            <div class="animate__animated animate__fadeInLeft">
+                <span class="gold-text italic tracking-widest text-sm mb-6 block">"My Expertise in"</span>
+                <h1 class="text-7xl md:text-9xl font-bold mb-8 leading-[0.9] tracking-tighter">Saqib<br>Malik</h1>
+                <p class="text-sm md:text-base text-[#888] max-w-xl mb-12 leading-relaxed uppercase tracking-wide">
+                    E-Commerce Strategist | Ads Specialist | Graphic Designer. Delivering high-conversion digital experiences for global brands.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#register" onclick="playSound('click')" class="btn btn-gold">
+                        Register Now
+                    </a>
+                    <a href="tel:03116788399" onclick="playSound('click')" class="btn btn-outline-gold">
+                        Call: 0311-6788399
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-10 bg-[#0A0A0A] border-b border-[#2a2a2a]">
+        <div class="container mx-auto">
+            <div class="mb-20 underline-gold">
+                <h2 class="text-4xl font-bold tracking-tight">Premium Digital Services</h2>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-[#888] mt-2">Specialized Expertise</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Meta Ads -->
+                <div class="service-card p-10 group">
+                    <div class="mb-6 service-icon"><i data-lucide="facebook" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">Meta Ads</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Targeted Facebook & Instagram campaigns to scale your business ROI.</p>
+                </div>
+
+                <!-- Google Ads -->
+                <div class="service-card p-10">
+                    <div class="mb-6 service-icon"><i data-lucide="search" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">Google Ads</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Dominate search results and drive high-intent traffic to your store.</p>
+                </div>
+
+                <!-- TikTok Ads -->
+                <div class="service-card p-10">
+                    <div class="mb-6 service-icon"><i data-lucide="music" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">TikTok Ads</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Viral marketing strategies for the most engaging platform today.</p>
+                </div>
+
+                <!-- Website Design -->
+                <div class="service-card p-10">
+                    <div class="mb-6 service-icon"><i data-lucide="layout" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">Web Design</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Modern, responsive, and high-converting UI/UX store designs.</p>
+                </div>
+
+                <!-- AI Tools -->
+                <div class="service-card p-10">
+                    <div class="mb-6 service-icon"><i data-lucide="cpu" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">AI Training</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Master the professional use of AI tools for business workflows.</p>
+                </div>
+
+                <!-- Graphics -->
+                <div class="service-card p-10">
+                    <div class="mb-6 service-icon"><i data-lucide="palette" class="w-8 h-8"></i></div>
+                    <h3 class="text-lg font-bold mb-2">Graphic Design</h3>
+                    <p class="text-[#888] text-xs leading-relaxed">Adobe Suite & Canva expert for premium visual identities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 px-10 bg-[#000] border-b border-[#2a2a2a]">
+        <div class="container mx-auto">
+            <div class="mb-20 underline-gold">
+                <h2 class="text-4xl font-bold tracking-tight">How It Works</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="p-4">
+                    <span class="step-num">01</span>
+                    <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Register</h4>
+                    <p class="text-[#888] text-[10px] leading-relaxed uppercase tracking-wider">Fill out our form with your project details.</p>
+                </div>
+                <div class="p-4">
+                    <span class="step-num">02</span>
+                    <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Consult</h4>
+                    <p class="text-[#888] text-[10px] leading-relaxed uppercase tracking-wider">We discuss your goals and requirements.</p>
+                </div>
+                <div class="p-4">
+                    <span class="step-num">03</span>
+                    <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Execute</h4>
+                    <p class="text-[#888] text-[10px] leading-relaxed uppercase tracking-wider">Execution begins with our expert team.</p>
+                </div>
+                <div class="p-4">
+                    <span class="step-num">04</span>
+                    <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Result</h4>
+                    <p class="text-[#888] text-[10px] leading-relaxed uppercase tracking-wider">Watch your brand grow with success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-24 px-10 bg-[#0A0A0A]">
+        <div class="container mx-auto max-w-5xl">
+            <div class="form-panel p-10 md:p-16 border border-[#2a2a2a]">
+                <div class="mb-14 underline-gold">
+                    <h2 class="text-3xl font-bold tracking-tight">Project Registration</h2>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-[#888] mt-2">Start your journey today</p>
+                </div>
+
+                <form id="registrationForm" class="space-y-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="space-y-4">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullname" required placeholder="Enter name">
+                            </div>
+                            <div class="input-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="0311-6788399">
+                            </div>
+                            <div class="input-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" required placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="input-group">
+                                <label>Business Name</label>
+                                <input type="text" id="business" placeholder="Your Brand">
+                            </div>
+                            <div class="input-group">
+                                <label>Select Service</label>
+                                <select id="service" required>
+                                    <option value="" disabled selected>Choose a Service</option>
+                                    <option value="Meta Ads">Meta Ads</option>
+                                    <option value="Google Ads">Google Ads</option>
+                                    <option value="TikTok Ads">TikTok Ads</option>
+                                    <option value="Website Design">Website Design</option>
+                                    <option value="App Development">App Development</option>
+                                    <option value="AI Tools">AI Training</option>
+                                    <option value="E-Commerce Strategy">E-Commerce Strategy</option>
+                                    <option value="Graphic Design">Graphic Design</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Budget Range (PKR)</label>
+                                <input type="text" id="budget" placeholder="e.g. 50,000+">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Project Details</label>
+                        <textarea id="details" rows="3" placeholder="Briefly describe your goals"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <button type="submit" onclick="playSound('click')" class="btn btn-gold flex-1">
+                            Contact on WhatsApp
+                        </button>
+                        <a href="https://wa.me/923116788399" onclick="playSound('click')" class="btn btn-outline-gold px-12">
+                            Quick Chat
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-[#2a2a2a] py-10 px-10 text-[10px] uppercase tracking-widest text-[#888] flex flex-col md:flex-row justify-between items-center gap-6">
+        <div>&copy; 2024 Saqib Malik Personal Branding</div>
+        <div class="flex gap-8">
+            <a href="mailto:saqibmehmood399@gmail.com" class="hover:text-white transition-colors">saqibmehmood399@gmail.com</a>
+            <a href="tel:923116788399" class="hover:text-white transition-colors">0311-6788399</a>
+        </div>
+        <div>Designed for Excellence</div>
+    </footer>
+
+    <!-- Fixed Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+        <a href="tel:03116788399" class="w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+            <i data-lucide="phone"></i>
+        </a>
+        <a href="https://wa.me/923116788399" class="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+            <i data-lucide="message-circle"></i>
+        </a>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Audio Context for Tones
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playTone(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { console.log('Audio pending interaction' ); }
+        }
+
+        function playSound(type) {
+            if (type === 'click') {
+                playTone(600, 'sine', 0.1);
+            } else {
+                playTone(800, 'sine', 0.1);
+                setTimeout(() => playTone(1200, 'sine', 0.2), 100);
+            }
+        }
+
+        // Form Handling
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            playSound('success');
+
+            const name = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const business = document.getElementById('business').value;
+            const service = document.getElementById('service').value;
+            const budget = document.getElementById('budget').value;
+            const details = document.getElementById('details').value;
+
+            const whatsappMessage = `*New Service Inquiry*%0A%0A` +
+                                   `*Name:* ${name}%0A` +
+                                   `*Phone:* ${phone}%0A` +
+                                   `*Email:* ${email}%0A` +
+                                   `*Business:* ${business}%0A` +
+                                   `*Service:* ${service}%0A` +
+                                   `*Budget:* ${budget}%0A` +
+                                   `*Details:* ${details}`;
+
+            const whatsappUrl = `https://wa.me/923116788399?text=${whatsappMessage}`;
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        });
+
+        // Simple Fade In on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
